@@ -1,0 +1,43 @@
+[project]
+name = "reddit-dl"
+version = "0.0.0"
+requires-python = "==3.14.10"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "curl-cffi==0.17.1",
+    "rookie-cookies==0.6.0",
+    "typer==0.30.1",
+]
+
+[build-system]
+requires = ["uv_build==0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["poethepoet==0.49.0", "pyinstaller==6.22.3"]
+
+[tool.uv.sources.rookie-cookies]
+git = "https://github.com/teng-lin/rookie-cookies.git"
+subdirectory = "bindings/python"
+rev = "cdbacf79c446b825b535483e6f90ae756544bbf9"
+
+[tool.poe.tasks.dev]
+cmd = "python src/reddit_dl/__main__.py ${ARGS}"
+args = [
+    { name = "ARGS", type = "string", positional = true, multiple = true },
+]
+
+[tool.poe.tasks.build]
+cmd = """
+pyinstaller -yFn ${NAME}
+--optimize 2
+--clean
+--distpath build/bin
+--specpath build
+--collect-all curl_cffi
+src/reddit_dl/__main__.py
+"""
+args = [
+    { name = "NAME", type = "string", options = ["--name"], default = "rd", help = "Executable name" },
+]
+
