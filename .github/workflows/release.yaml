@@ -83,6 +83,7 @@ jobs:
         with:
           name: v1.0.0
           tag_name: v1.0.0
+          fail_on_unmatched_files: true
           files: |
             build/${{ matrix.target }}
             build/${{ matrix.target }}*
