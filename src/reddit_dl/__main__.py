@@ -63,9 +63,6 @@ def main(
         )
     ] = None,
 ):
-    print(supported_browsers())
-    return
-
     session = new_session(Browser(name=browser, profile=profile))
 
     extractor = Extractor(
