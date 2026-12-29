@@ -14,7 +14,10 @@ requires = ["uv_build==0.14.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
-dev = ["poethepoet==0.49.0", "pyinstaller==6.22.3"]
+dev = [
+    "nuitka>=4.4.4",
+    "poethepoet==0.49.0",
+]
 
 [tool.uv.sources.rookie-cookies]
 git = "https://github.com/teng-lin/rookie-cookies.git"
@@ -29,15 +32,12 @@ args = [
 
 [tool.poe.tasks.build]
 cmd = """
-pyinstaller -yFn ${NAME}
---optimize 2
---clean
---distpath build/bin
---specpath build
---collect-all curl_cffi
-src/reddit_dl/__main__.py
+nuitka
+--mode=onefile
+--output-filename=${NAME}
+--follow-imports
+--main=src/reddit_dl
 """
 args = [
     { name = "NAME", type = "string", options = ["--name"], default = "rd", help = "Executable name" },
 ]
-
