@@ -54,7 +54,7 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
 
-      - if: runner.os == 'Linux'
+      - if: ${{ runner.os == 'Linux' }}
         run: sudo apt-get install --yes ccache patchelf
 
       - uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
