@@ -24,7 +24,7 @@ dev = [
 ]
 
 [tool.poe.tasks.dev]
-cmd = "python src/reddit_dl/__main__.py ${ARGS}"
+cmd = "python -m reddit_dl ${ARGS}"
 args = [
     { name = "ARGS", type = "string", positional = true, multiple = true },
 ]
