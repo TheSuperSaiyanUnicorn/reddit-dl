@@ -76,6 +76,8 @@ jobs:
       - name: Build
         run: uv run poe build --name ${{ matrix.target }}
 
+      - run: ls build
+
       - name: Upload
         uses: softprops/action-gh-release@v3.1.1
         with:
