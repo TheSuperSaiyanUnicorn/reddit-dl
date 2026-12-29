@@ -33,13 +33,13 @@ jobs:
             os: windows-11-arm
             arch: aarch64
 
-          # - target: darwin_amd64
-          #   os: macos-26-intel
-          #   arch: x86_64
+          - target: darwin_amd64
+            os: macos-15-intel
+            arch: x86_64
 
-          # - target: darwin_arm64
-          #   os: macos-26
-          #   arch: aarch64
+          - target: darwin_arm64
+            os: macos-15
+            arch: aarch64
 
     runs-on: ${{ matrix.os }}
 
@@ -53,9 +53,6 @@ jobs:
         with:
           fetch-depth: 0
           fetch-tags: true
-
-      # - if: ${{ runner.os == 'Linux' }}
-      #   run: sudo apt-get install --yes patchelf
 
       - uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
