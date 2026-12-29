@@ -54,8 +54,8 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
 
-      - if: ${{ runner.os == 'Linux' }}
-        run: sudo apt-get install --yes patchelf
+      # - if: ${{ runner.os == 'Linux' }}
+      #   run: sudo apt-get install --yes patchelf
 
       - uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
@@ -75,8 +75,6 @@ jobs:
 
       - name: Build
         run: uv run poe build --name ${{ matrix.target }}
-
-      - run: ls build
 
       - name: Upload
         uses: softprops/action-gh-release@v3.1.1
