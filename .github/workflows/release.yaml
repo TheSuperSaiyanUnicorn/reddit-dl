@@ -79,9 +79,11 @@ jobs:
       - name: Upload
         uses: softprops/action-gh-release@v3.1.1
         with:
-          name: v1.0.0
-          tag_name: v1.0.0
-          files: ${{ matrix.target }}*
+          name: v2.0.0
+          tag_name: v2.0.0
+          files: |
+            ${{ matrix.target }}
+            ${{ matrix.target }}*
           draft: false
           prerelease: false
           generate_release_notes: true
