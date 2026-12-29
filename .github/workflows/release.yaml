@@ -65,6 +65,7 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
         with:
           version: 0.14.0
+          enable-cache: false
           python-arch: ${{ matrix.arch }}
 
       - name: Install dependencies
