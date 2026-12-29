@@ -33,6 +33,7 @@ args = [
 [tool.poe.tasks.build]
 cmd = """
 nuitka
+--assume-yes-for-downloads
 --mode=onefile
 --output-dir=build
 --output-filename=${NAME}
