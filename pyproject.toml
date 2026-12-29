@@ -36,7 +36,6 @@ nuitka
 --mode=onefile
 --output-dir=build
 --output-filename=${NAME}
---follow-imports
 --main=src/reddit_dl
 """
 args = [
