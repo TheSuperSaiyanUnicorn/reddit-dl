@@ -1,8 +1,5 @@
-import platform
-import re
 import rookie_cookies
 
-from contextlib import suppress
 from curl_cffi import requests
 from dataclasses import dataclass
 from http.cookiejar import CookieJar
