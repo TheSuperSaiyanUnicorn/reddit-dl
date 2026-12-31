@@ -14,7 +14,7 @@ match os:
     case "Linux":
         supported_browsers = Literal["firefox", "chromium", "chrome", "brave", "vivaldi"]
     case _:
-        raise RuntimeError(f"unsupported OS: {os}")
+        raise RuntimeError(f"unsupported operating system: {os}")
 
 app = typer.Typer(add_completion=False)
 
