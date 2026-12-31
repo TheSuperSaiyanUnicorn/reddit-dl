@@ -6,7 +6,6 @@ from bs4 import BeautifulSoup
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import suppress
 from curl_cffi.requests import Session
-from curl_cffi.requests.exceptions import TooManyRedirects
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from enum import Enum, auto
