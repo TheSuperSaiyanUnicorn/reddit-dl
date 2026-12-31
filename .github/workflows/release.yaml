@@ -66,7 +66,9 @@ jobs:
           python-arch: ${{ matrix.arch }}
 
       - name: Install dependencies
-        run: uv sync
+        run: |
+          uv sync
+          uv add --dev pyinstaller
         env:
           RUSTFLAGS: '-A dead_code' 
 
