@@ -13,6 +13,7 @@ defaults:
 jobs:
   build:
     # if: ${{ github.actor == 'ThePinkPowerRanger' }}
+  
     strategy:
       fail-fast: true
       matrix:
@@ -20,18 +21,6 @@ jobs:
           - target: linux_amd64
             os: ubuntu-24.04
             arch: x86_64
-
-          - target: linux_arm64
-            os: ubuntu-24.04-arm
-            arch: aarch64
-
-          - target: windows_amd64
-            os: windows-2025
-            arch: x86_64
-
-          - target: windows_arm64
-            os: windows-11-arm
-            arch: aarch64
 
     runs-on: ${{ matrix.os }}
 
@@ -61,7 +50,7 @@ jobs:
           RUSTFLAGS: '-A dead_code' 
 
       - name: Build
-        run: uv run poe build --bin-name=${{ matrix.target }}
+        run: uv run poe build --bin-name ${{ matrix.target }}
 
       - name: Upload
         uses: softprops/action-gh-release@v3.1.1
