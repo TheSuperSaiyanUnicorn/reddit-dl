@@ -20,70 +20,17 @@ app = typer.Typer(add_completion=False)
 
 @app.command()
 def main(
-    username: Annotated[
-        str,
-        typer.Option(
-            help="Reddit username to download posts from"
-        )
-    ],
-    browser: Annotated[
-        supported_browsers,
-        typer.Option(
-            envvar="BROWSER_NAME",
-            help="Browser name used to retrieve authentication cookies"
-        )
-    ],
-    profile: Annotated[
-        Path | None,
-        typer.Option(
-            envvar="BROWSER_PROFILE",
-            metavar="path",
-            help="Path to the browser profile logged into Reddit"
-        )
-    ] = None,
-    subreddits: Annotated[
-        list[str] | None,
-        typer.Option(
-            metavar="name",
-            help="Only download posts from these subreddits"
-        )
-    ] = None,
-    flairs: Annotated[
-        list[str] | None,
-        typer.Option(
-            metavar="name,...",
-            help="Only download posts with these flairs"
-        )
-    ] = None,
-    after: Annotated[
-        datetime | None,
-        typer.Option(
-            formats=["%d/%m/%Y %H:%M:%S"],
-            metavar="DD/MM/YY HH:MM:SS",
-            help="Only download posts created after this date"
-        )
-    ] = None,
-    before: Annotated[
-        datetime | None,
-        typer.Option(
-            formats=["%d/%m/%Y %H:%M:%S"],
-            metavar="DD/MM/YY HH:MM:SS",
-            help="Only download posts created before this date"
-        )
-    ] = None,
+    username: str,
+    browser: Annotated[supported_browsers, typer.Option(envvar="REDDITDL_BROWSER")],
+    profile: Annotated[Path | None, typer.Option(envvar="REDDITDL_PROFILE", metavar="path")] = None,
+    subreddits: Annotated[list[str] | None, typer.Option(metavar="name,...")] = None,
+    flairs: Annotated[list[str] | None, typer.Option(metavar="name,...")] = None,
+    after: Annotated[datetime | None, typer.Option(formats=["%d/%m/%Y %H:%M:%S"], metavar="DD/MM/YY HH:MM:SS")] = None,
+    before: Annotated[datetime | None, typer.Option(formats=["%d/%m/%Y %H:%M:%S"], metavar="DD/MM/YY HH:MM:SS")] = None,
 ):
     session = new_session(Browser(name=browser, profile=profile))
 
     local_timezone = datetime.now().astimezone().tzinfo
-
-    after=(
-        after.replace(tzinfo=local_timezone).astimezone(timezone.utc)
-        if after else None
-    )
-    before=(
-        before.replace(tzinfo=local_timezone).astimezone(timezone.utc)
-        if before else None
-    )
 
     extractor = Extractor(
         session,
