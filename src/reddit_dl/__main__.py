@@ -1,3 +1,4 @@
+import platform
 import typer
 
 from datetime import datetime, timezone
@@ -6,6 +7,16 @@ from typing import Annotated, Literal
 
 from reddit_dl.extractor import Extractor, Filter
 from reddit_dl.request import Browser, new_session
+
+os = platform.system()
+
+match os:
+    case "Linux":
+        supported_browsers = Literal["firefox", "chromium", "chrome", "brave", "vivaldi"]
+    case "Windows":
+        supported_browsers = Literal["firefox", "librewolf", "chromium", "chrome", "brave", "vivaldi"]
+    case _:
+        raise RuntimeError(f"unsupported OS: {os}")
 
 app = typer.Typer(add_completion=False)
 
@@ -18,8 +29,7 @@ def main(
         )
     ],
     browser: Annotated[
-        # Literal["firefox", "chromium", "chrome", "brave", "vivaldi"],
-        str,
+        supported_browsers,
         typer.Option(
             envvar="BROWSER_NAME",
             help="Browser name used to retrieve authentication cookies"
