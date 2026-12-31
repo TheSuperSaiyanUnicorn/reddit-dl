@@ -1,7 +1,8 @@
 import typer
-from datetime import datetime
+
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 
 from reddit_dl.extractor import Extractor, Filter
 from reddit_dl.request import Browser, new_session
@@ -17,10 +18,9 @@ def main(
         )
     ],
     browser: Annotated[
-        str,
+        Literal["firefox", "chromium", "chrome", "brave", "vivaldi"],
         typer.Option(
             envvar="BROWSER_NAME",
-            metavar="name",
             help="Browser name used to retrieve authentication cookies"
         )
     ],
@@ -49,21 +49,32 @@ def main(
     after: Annotated[
         datetime | None,
         typer.Option(
-            formats=["%d/%m/%y %I:%M:%S %p"],
-            metavar="DD/MM/YY HH:MM:SS AM/PM",
+            formats=["%d/%m/%Y %H:%M:%S"],
+            metavar="DD/MM/YY HH:MM:SS",
             help="Only download posts created after this date"
         )
     ] = None,
     before: Annotated[
         datetime | None,
         typer.Option(
-            formats=["%d/%m/%y %I:%M:%S %p"],
-            metavar="DD/MM/YY HH:MM:SS AM/PM",
+            formats=["%d/%m/%Y %H:%M:%S"],
+            metavar="DD/MM/YY HH:MM:SS",
             help="Only download posts created before this date"
         )
     ] = None,
 ):
     session = new_session(Browser(name=browser, profile=profile))
+
+    local_timezone = datetime.now().astimezone().tzinfo
+
+    after=(
+        after.replace(tzinfo=local_timezone).astimezone(timezone.utc)
+        if after else None
+    )
+    before=(
+        before.replace(tzinfo=local_timezone).astimezone(timezone.utc)
+        if before else None
+    )
 
     extractor = Extractor(
         session,
@@ -78,7 +89,6 @@ def main(
 
     for media in extractor.extract():
         print(media)
-
 
 if __name__ == "__main__":
     app()
