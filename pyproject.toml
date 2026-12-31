@@ -46,16 +46,3 @@ src/reddit_dl/__main__.py
 args = [
     { name = "BIN_NAME", type = "string", options = ["--bin-name"], default = "reddit_dl" },
 ]
-
-[tool.poe.tasks.build2]
-cmd = """
-nuitka
---assume-yes-for-downloads
---mode=onefile
---output-dir=build
---output-filename=${NAME}
---main=src/reddit_dl
-"""
-args = [
-    { name = "NAME", type = "string", options = ["--name"], default = "rd", help = "Executable name" },
-]
