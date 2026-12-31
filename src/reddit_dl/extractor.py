@@ -52,6 +52,9 @@ class Extractor:
         self.filter = filter
         self.lock = Lock()
         self.seen: set[str] = set()
+		
+		self.filter.after=(self.filter.after.replace(tzinfo=local_timezone).astimezone(timezone.utc) if self.filter.after else None)
+		self.filter.before=(self.filter.before.replace(tzinfo=local_timezone).astimezone(timezone.utc) if self.filter.before else None)
 
     def map_post_to_media(self, post: dict) -> MapResult:
         created_at = datetime.fromtimestamp(post["created_utc"], timezone.utc)
