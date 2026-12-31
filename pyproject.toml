@@ -36,15 +36,15 @@ pyinstaller
 --clean
 --noconfirm
 --onefile
---name ${NAME}
+--name ${BIN_NAME}
 --specpath build
---distpath build/dist
+--distpath build/bin
 --workpath build/work
 --collect-all curl_cffi
 src/reddit_dl/__main__.py
 """
 args = [
-    { name = "NAME", type = "string", options = ["--name"], default = "rd", help = "Executable name" },
+    { name = "BIN_NAME", type = "string", options = ["--bin-name"], default = "reddit_dl" },
 ]
 
 [tool.poe.tasks.build2]
