@@ -48,13 +48,11 @@ jobs:
 
       - uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
-          cache: false
           toolchain: 1.101.0
   
       - uses: astral-sh/setup-uv@v10.4.2
         with:
           version: 0.14.0
-          enable-cache: false
           python-arch: ${{ matrix.arch }}
 
       - name: Install dependencies
@@ -70,8 +68,8 @@ jobs:
       - name: Upload
         uses: softprops/action-gh-release@v3.1.1
         with:
-          name: v2.0.0
-          tag_name: v2.0.0
+          name: v3.0.0
+          tag_name: v3.0.0
           files: build/${{ matrix.target }}*
           fail_on_unmatched_files: true
           draft: false
