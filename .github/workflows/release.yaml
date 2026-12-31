@@ -33,14 +33,6 @@ jobs:
             os: windows-11-arm
             arch: aarch64
 
-          - target: darwin_amd64
-            os: macos-15-intel
-            arch: x86_64
-
-          - target: darwin_arm64
-            os: macos-15
-            arch: aarch64
-
     runs-on: ${{ matrix.os }}
 
     name: ${{ matrix.target }}
