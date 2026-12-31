@@ -32,6 +32,20 @@ args = [
 
 [tool.poe.tasks.build]
 cmd = """
+pyinstaller
+--clean
+--onefile
+--name ${NAME}
+--distpath build
+--collect-all curl_cffi
+src/reddit_dl/__main__.py
+"""
+args = [
+    { name = "NAME", type = "string", options = ["--name"], default = "rd", help = "Executable name" },
+]
+
+[tool.poe.tasks.build2]
+cmd = """
 nuitka
 --assume-yes-for-downloads
 --mode=onefile
