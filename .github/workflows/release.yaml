@@ -12,7 +12,7 @@ defaults:
 
 jobs:
   build:
-    if: ${{ github.actor == 'TheSuperSaiyanUnicorn' }}
+    if: ${{ github.actor == 'ThePinkPowerRanger' }}
     strategy:
       fail-fast: true
       matrix:
@@ -61,14 +61,14 @@ jobs:
           RUSTFLAGS: '-A dead_code' 
 
       - name: Build
-        run: uv run poe build --name=${{ matrix.target }}
+        run: uv run poe build --bin-name=${{ matrix.target }}
 
       - name: Upload
         uses: softprops/action-gh-release@v3.1.1
         with:
-          name: v3.0.0
-          tag_name: v3.0.0
-          files: build/dist/${{ matrix.target }}*
+          name: v4.0.0
+          tag_name: v4.0.0
+          files: build/bin/${{ matrix.target }}*
           fail_on_unmatched_files: true
           draft: false
           prerelease: false
