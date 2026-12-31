@@ -33,6 +33,7 @@ args = [
 cmd = """
 pyinstaller
 --clean
+--noconfirm
 --onefile
 --name ${NAME}
 --distpath build
