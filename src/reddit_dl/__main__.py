@@ -18,7 +18,8 @@ def main(
         )
     ],
     browser: Annotated[
-        Literal["firefox", "chromium", "chrome", "brave", "vivaldi"],
+        # Literal["firefox", "chromium", "chrome", "brave", "vivaldi"],
+        str,
         typer.Option(
             envvar="BROWSER_NAME",
             help="Browser name used to retrieve authentication cookies"
