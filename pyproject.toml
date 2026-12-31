@@ -36,7 +36,9 @@ pyinstaller
 --noconfirm
 --onefile
 --name ${NAME}
---distpath build
+--specpath build
+--distpath build/dist
+--workpath build/work
 --collect-all curl_cffi
 src/reddit_dl/__main__.py
 """
